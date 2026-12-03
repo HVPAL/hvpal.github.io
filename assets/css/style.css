@@ -180,7 +180,13 @@ a.cat:hover { text-decoration: none; transform: translateY(-3px); box-shadow: va
 /* people */
 .prof { display: grid; grid-template-columns: 260px 1fr; gap: 40px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 32px; box-shadow: var(--shadow); }
 .prof .photo { border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 4; background: linear-gradient(160deg, var(--navy-700), var(--violet)); }
-.prof .photo img { width: 100%; height: 100%; object-fit: cover; }
+.prof .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; }
+.poster { margin: 28px 0 0; display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 32px; align-items: center; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 20px; padding: 24px; cursor: zoom-in; }
+.poster img { width: 100%; border-radius: 12px; box-shadow: var(--shadow); }
+.poster figcaption { display: flex; flex-direction: column; gap: 10px; }
+.poster figcaption b { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.4; letter-spacing: -.01em; }
+.poster figcaption span:last-child { color: var(--ink-3); font-size: 14px; }
+@media (max-width: 760px) { .poster { grid-template-columns: 1fr; padding: 16px; } }
 .prof h2 { margin: 0; font-size: 30px; letter-spacing: -.02em; }
 .prof h2 small { font-size: 17px; color: var(--ink-3); font-weight: 600; margin-left: 8px; }
 .prof .dept { color: var(--ink-2); margin: 4px 0 18px; }

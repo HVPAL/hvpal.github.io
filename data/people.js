@@ -8,19 +8,22 @@
 HVPAL.professor = {
   name: { ko: "김진규", en: "Jin-Gyu Kim" },
   title: { ko: "교수", en: "Professor" },
-  photo: "https://home.knu.ac.kr/HOME/hvpal/data/bbsData/2021061810202660cbf4da7355c.0",
+  photo: "assets/img/people/kim-jingyu.webp",
+  // 교수님 소개 그림 (구성원 페이지에서 교수님 소개 아래에 표시). 빼려면 이 줄을 지우세요.
+  poster: { src: "assets/img/people/kim-jingyu-poster.webp", cap: { ko: "전기에너지로 미래를 밝히고, 연구와 교육으로 세상을 이롭게!", en: "Lighting the future with electrical energy, serving the world through research and education" } },
   dept: { ko: "경북대학교 IT대학 전기공학과 · 대학원 전자전기공학부", en: "Dept. of Electrical Engineering, College of IT Engineering, KNU" },
   office: { ko: "IT대학 3호관 403호", en: "Room 403, IT-3 Building" },
   tel: "+82-53-950-7226",
   email: "kjg@knu.ac.kr",
   interests: {
-    ko: ["고전압 방전 및 플라즈마 응용", "미세플라스틱 집진 및 분해", "전기유체역학(EHD) 추진 시스템", "HVDC 절연재료 진단 시스템"],
-    en: ["High-voltage discharge & plasma applications", "Microplastic precipitation & degradation", "Electrohydrodynamic (EHD) propulsion", "HVDC insulation diagnosis systems"]
+    ko: ["고전압 공학 및 플라즈마 응용", "전력기기 절연진단 · 부분방전(Partial Discharge)", "HVDC 케이블 진단", "친환경 가스 절연기술", "저온 플라즈마 환경 · 소재 응용 (미세플라스틱 집진 및 분해)", "전기유체역학(EHD) 추진 시스템"],
+    en: ["High-voltage engineering & plasma applications", "Insulation diagnosis of power apparatus · partial discharge", "HVDC cable diagnostics", "Eco-friendly gas insulation", "Low-temperature plasma for environment & materials (microplastics)", "Electrohydrodynamic (EHD) propulsion"]
   },
   education: [
     { year: "1998", text: { ko: "공학박사, 경북대학교", en: "Ph.D., Kyungpook National University" } }
   ],
   career: [
+    { year: "2023 – 2025", text: { ko: "경북대학교 전기에너지미래기술연구센터 센터장 (2023.8 – 2025.7)", en: "Director, Electrical Energy Future Technology Research Center, KNU (Aug 2023 – Jul 2025)" } },
     { year: "2012 –", text: { ko: "경북대학교 IT대학 전기공학과 교수", en: "Professor, Dept. of Electrical Engineering, KNU" } },
     { year: "2008 – 2012", text: { ko: "경북대학교 산업전자전기공학부", en: "School of Industrial Electronics & Electrical Eng., KNU" } },
     { year: "2001 – 2008", text: { ko: "상주대학교 전자전기공학부", en: "School of Electronic & Electrical Eng., Sangju National University" } },

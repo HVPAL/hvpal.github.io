@@ -153,7 +153,7 @@
     var al = D.alumni.map(function (a) { return '<div class="alum"><span><b>' + esc(t(a.name)) + "</b>" + (a.degree ? '<span class="deg">' + esc(a.degree) + "</span>" : "") + '</span><span class="now">' + esc(t(a.now)) + "</span></div>"; }).join("");
     return pageHero(L("구성원", "People"), L("HVPAL을 이끄는 사람들", "The people behind HVPAL"), [[L("구성원", "People")]]) +
       '<section class="block" style="padding-top:56px"><div class="wrap"><div class="prof reveal"><div class="photo"><img src="' + esc(p.photo) + '" alt="' + esc(t(p.name)) + '" onerror="this.remove()"></div><div><div class="eyebrow">Principal Investigator</div><h2 style="margin-top:6px">' + esc(t(p.name)) + "<small>" + esc(t(p.title)) + '</small></h2><p class="dept">' + esc(t(p.dept)) + '</p><div class="meta"><span><b>Office</b>' + esc(t(p.office)) + '</span><span><b>Tel</b><a href="tel:' + p.tel.replace(/[^+\d]/g, "") + '">' + esc(p.tel) + '</a></span><span><b>Email</b><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a></span></div><div class="cols2"><div><h4>Research Interests</h4><ul class="dots">' + (p.interests[lang] || p.interests.ko).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></div><div><h4>" + L("학력 · 경력", "Education & Career") + '</h4><ul class="tl">' +
-      p.career.concat(p.education).map(function (c) { return "<li><span>" + esc(c.year) + "</span><span>" + esc(t(c.text)) + "</span></li>"; }).join("") + "</ul></div></div></div></div>" + g +
+      p.career.concat(p.education).map(function (c) { return "<li><span>" + esc(c.year) + "</span><span>" + esc(t(c.text)) + "</span></li>"; }).join("") + "</ul></div></div></div></div>" + (p.poster ? '<figure class="poster reveal" id="profPoster"><img loading="lazy" src="' + esc(p.poster.src) + '" alt="' + esc(t(p.name) + ' ' + t(p.title) + ' ' + L('소개 그림', 'illustration')) + '"><figcaption><span class="eyebrow">' + L('교수님 소개', 'About the professor') + '</span><b>' + esc(t(p.poster.cap)) + '</b><span>' + L('그림을 누르면 크게 볼 수 있습니다.', 'Click to enlarge.') + '</span></figcaption></figure>' : '') + g +
       '<h2 class="group-title">' + L("졸업생", "Alumni") + ' <span class="n">' + D.alumni.length + '</span></h2><div class="agrid">' + al + "</div></div></section>";
   };
 
@@ -283,6 +283,7 @@
   }
 
   document.addEventListener("click", function (e) {
+    var pp = e.target.closest("#profPoster"); if (pp) { openLB([{ src: D.professor.poster.src, cap: t(D.professor.poster.cap) }], 0); return; }
     var nb = e.target.closest("[data-news]"); if (nb) { openNews(+nb.dataset.news); return; }
     var fg = e.target.closest("#figs figure"); if (fg) {
       var id = parse().arg; var r = D.research.filter(function (x) { return x.id === id; })[0];
